@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build
+cd build
+qmake6 ../pairide.pro
+make -j"$(nproc)"

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bin/build
+build/pairide --self-test
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+result=0
+QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= QT_QUICK_BACKEND=software \
+    timeout 2 build/pairide >"$log" 2>&1 || result=$?
+cat "$log"
+[[ "$result" == 124 && ! -s "$log" ]]

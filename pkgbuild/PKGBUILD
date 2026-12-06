@@ -1,0 +1,23 @@
+pkgname=pairide
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Local collaborative source editor for up to four people'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative')
+makedepends=('gcc' 'make')
+source=('pairide-src.tar.gz')
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/pairide-src"
+    bin/build
+}
+
+package() {
+    cd "$srcdir/pairide-src"
+    install -Dm755 build/pairide "$pkgdir/usr/bin/pairide"
+    install -Dm644 pkgbuild/pairide.desktop "$pkgdir/usr/share/applications/pairide.desktop"
+    install -Dm644 pkgbuild/pairide.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/pairide.svg"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/pairide/LICENSE"
+}

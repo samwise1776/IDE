@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+archive_dir=$(mktemp -d)
+trap 'rm -rf "$archive_dir"' EXIT
+mkdir "$archive_dir/pairide-src"
+cp -r src bin pkgbuild pairide.pro LICENSE "$archive_dir/pairide-src/"
+tar -C "$archive_dir" --exclude=pairide-src.tar.gz --exclude='*.pkg.tar.*' \
+    --exclude=pairide-src/pkgbuild/src --exclude=pairide-src/pkgbuild/pkg \
+    -czf pkgbuild/pairide-src.tar.gz pairide-src
+cd pkgbuild
+makepkg -f "$@"

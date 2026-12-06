@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pair IDE
+Comment=Edit code together on your local network
+Exec=pairide %f
+Icon=pairide
+Terminal=false
+Categories=Development;IDE;
+StartupWMClass=pairide
